@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0ed">
+  <meta name="description" content="HUE &amp; VEIL 가상 장바구니에서 상품, 컬러, 수량과 할인 금액을 확인합니다.">
+  <title>Your bag — HUE &amp; VEIL</title>
+  <meta name="robots" content="noindex,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HUE &amp; VEIL">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="Your bag — HUE &amp; VEIL">
+  <meta property="og:description" content="HUE &amp; VEIL 가상 장바구니에서 상품, 컬러, 수량과 할인 금액을 확인합니다.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <link rel="stylesheet" href="css/purchase.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script type="module" src="js/purchase.js"></script>
+</head>
+<body id="top">
+  <noscript><div class="container fallback-notice"><p><strong>JavaScript가 필요합니다.</strong> 상품 선택·검색·가상 주문은 JavaScript로 실행돼요. 브라우저 설정에서 JavaScript를 활성화해 주세요.</p><a href="index.html">홈으로 이동</a></div></noscript>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="announcement" data-node-id="11:14"><div class="container announcement-inner"><span><span class="desktop-only">HUE &amp; VEIL &nbsp;|&nbsp; </span>50,000원 이상 무료배송</span><button class="announcement-offer" type="button" data-copy="WELCOME10">신규 회원 혜택 · WELCOME10</button></div></div>
+    <div class="container nav" data-node-id="11:18">
+      <button class="menu-button text-button" type="button" data-panel="menu" aria-label="메뉴 열기">메뉴</button>
+      <a class="wordmark" href="index.html">HUE &amp; VEIL</a>
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="collection.html">SHOP</a><a href="collection.html?category=LIPS">LIPS</a><a href="collection.html?category=CHEEKS">CHEEKS</a><a href="collection.html?category=EYES">EYES</a><a href="collection.html?category=FACE">FACE</a><a href="index.html#finder">FIND YOUR HUE</a>
+      </nav>
+      <div class="utilities">
+        <button class="text-button" data-panel="search">검색</button>
+        <button class="text-button desktop-only" data-panel="account">계정</button>
+        <button class="text-button wishlist-util" data-panel="wishlist">찜 (<span data-wish-count>0</span>)</button>
+        <button class="text-button" data-panel="bag">BAG (<span data-bag-count>0</span>)</button>
+      </div>
+    </div>
+  </header>
+<main id="main" data-page="cart"><div id="purchase-root" aria-live="off"></div></main>
+  <footer class="footer" data-node-id="11:584">
+    <div class="container footer-inner">
+      <div class="footer-columns">
+        <div class="footer-brand"><a href="index.html" class="wordmark">HUE &amp; VEIL</a><p>COLOR THAT FEELS LIKE YOU.</p><p>웹디자인·프런트엔드 포트폴리오용 가상 쇼핑몰</p><div class="footer-content-links"><a href="about.html">브랜드 소개</a><a href="journal.html">저널</a></div></div>
+        <nav aria-label="상품 카테고리"><h3>SHOP</h3><a href="search.html">상품 검색</a><a href="wishlist.html">위시리스트</a><a href="collection.html?category=LIPS">Lips</a><a href="collection.html?category=CHEEKS">Cheeks</a><a href="collection.html?category=EYES">Eyes</a><a href="collection.html?category=FACE">Face</a><a href="collection.html?group=sets">Sets &amp; Gifts</a></nav>
+        <nav aria-label="고객 지원"><h3>CUSTOMER CARE</h3><a href="support.html">FAQ</a><a href="support.html?category=delivery">배송 및 교환</a><a href="support.html?contact=1">문의하기</a><a href="support.html?category=privacy">개인정보 안내</a></nav>
+        <div class="newsletter"><h3>THE HUE LETTER</h3><p class="desktop-only">새로운 컬러와 소식을 받아보세요.</p><form id="newsletter-form"><label class="sr-only" for="newsletter-email">이메일 주소</label><input id="newsletter-email" type="email" placeholder="이메일 주소 입력" required autocomplete="off"><button class="button secondary">구독하기</button><p aria-live="polite" id="newsletter-status"></p></form></div>
+      </div>
+      <div class="footer-bottom"><span>© HUE &amp; VEIL · DEMO</span><span class="desktop-only">KOREA / KRW</span><a href="#top">BACK TO TOP ↑</a></div>
+    </div>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title"><div class="dialog-head"><h2 id="panel-title"></h2><button data-close class="text-button" aria-label="창 닫기">닫기 ✕</button></div><div id="panel-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

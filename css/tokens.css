@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap');
+:root {
+  --color-bg-page:#f6f0ed; --color-bg-surface:#fff; --color-bg-accent:#ebced5;
+  --color-text-primary:#382a33; --color-text-secondary:#6c5b65; --color-text-inverse:#fff;
+  --color-action-default:#85465e; --color-action-hover:#69364a; --color-border-default:#a28f99;
+  --color-border-focus:#85465e; --color-success:#456d50;
+  --space-xs:4px; --space-sm:8px; --space-md:12px; --space-lg:16px; --space-xl:24px;
+  --space-2xl:32px; --space-3xl:48px; --space-4xl:64px;
+  --radius-sm:4px; --radius-md:8px; --radius-full:999px;
+  --font-display:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-ui:'Inter','Noto Sans KR',system-ui,sans-serif;
+  --font-body:'Noto Sans KR','Inter',system-ui,sans-serif;
+  --gutter:64px; --section-space:64px; --content-max:1312px;
+}
+@media(max-width:1023px){:root{--gutter:32px;--section-space:40px}}
+@media(max-width:767px){:root{--gutter:24px;--section-space:36px}}
+@media(max-width:599px){:root{--gutter:16px;--section-space:28px}}

@@ -1,0 +1,17 @@
+{
+  "name": "hue-and-veil-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/store.test.mjs && node tests/catalog.test.mjs && node tests/fan.test.mjs && node tests/discovery.test.mjs && node tests/purchase.test.mjs && node tests/account.test.mjs && node tests/content.test.mjs",
+    "test:browser": "node tests/smoke.cjs && node tests/shop-smoke.cjs && node tests/fan-smoke.cjs && node tests/discovery-smoke.cjs && node tests/purchase-smoke.cjs && node tests/account-smoke.cjs && node tests/content-smoke.cjs && node tests/motion-smoke.cjs && node tests/before-after-smoke.cjs && node tests/performance-smoke.cjs && node tests/release-smoke.cjs",
+    "start": "python -m http.server 8765",
+    "test:performance": "node tests/performance-smoke.cjs",
+    "build": "node scripts/build.mjs",
+    "test:release": "node tests/release-smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.0"
+  }
+}

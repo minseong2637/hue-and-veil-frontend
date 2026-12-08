@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {articles,articleById,articleURL,journalCategory,journalURL,filterArticles,relatedArticles,faq,supportCategory,supportURL,normalizeFAQQuery,filterFAQ,contactExamples} from '../js/content-data.js';
+import {productById} from '../js/data.js';
+assert.equal(articles.length,4);assert.equal(new Set(articles.map(a=>a.id)).size,4);
+assert.equal(journalCategory('invalid'),'all');assert.equal(filterArticles('all').length,4);
+assert.equal(filterArticles('color').length,2);assert.equal(filterArticles('routine').length,1);assert.equal(filterArticles('brand').length,1);
+assert.equal(journalURL('brand'),'journal.html?category=brand');
+for(const a of articles){assert.ok(productById(a.product));assert.equal(articleById(a.id),a);assert.equal(articleURL(a.id),'article.html?id='+a.id);assert.equal(relatedArticles(a.id).length,3);assert.ok(relatedArticles(a.id).every(x=>x.id!==a.id));assert.equal(a.sections.length,3);}
+assert.equal(articleById('unknown'),undefined);
+assert.equal(faq.length,10);assert.equal(filterFAQ('all','').length,10);
+assert.equal(filterFAQ('delivery','').length,2);assert.equal(filterFAQ('returns','').length,1);
+assert.ok(filterFAQ('all','WELCOME10').some(f=>f.id==='coupon'));
+assert.deepEqual(filterFAQ('order','배송 상태'),[]);
+assert.deepEqual(filterFAQ('all','not-found'),[]);
+assert.ok(filterFAQ('product','컬러 옵션').some(f=>f.id==='shade'));
+assert.equal(supportCategory('unknown'),'all');assert.equal(supportURL('delivery',''),'support.html?category=delivery');
+assert.equal(supportURL('all','  WELCOME10  '),'support.html?q=WELCOME10');
+assert.equal(normalizeFAQQuery(' a  b '),'a b');assert.equal(normalizeFAQQuery('a'.repeat(120)).length,100);
+assert.equal(contactExamples.length,4);assert.ok(contactExamples.every(x=>x.length===3));
+console.log('PASS content: 4 unique editorial routes, all filters, related content, FAQ query/category normalization and four contact examples.');

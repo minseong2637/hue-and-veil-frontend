@@ -1,0 +1,69 @@
+/* v0.8 — shared interaction layer. Layout and shopping state stay independent. */
+:root{--motion-fast:180ms;--motion-medium:320ms;--motion-slow:520ms;--motion-ease:cubic-bezier(.22,.72,.28,1)}
+.site-header{transition:box-shadow var(--motion-medium) var(--motion-ease)}
+.site-header.is-scrolled{box-shadow:0 5px 20px #382a3312}
+.scroll-progress{position:absolute;left:0;bottom:-2px;width:100%;height:2px;pointer-events:none;background:transparent}
+.scroll-progress span{display:block;height:100%;background:var(--color-action-default);transform-origin:left;transform:scaleX(0)}
+.shop-nav-group{display:inline-flex;align-items:center;gap:2px}
+.shop-menu-toggle{display:grid;place-items:center;border:0;background:transparent;width:24px;height:40px;padding:0;border-radius:4px;color:var(--color-text-primary)}
+.shop-menu-toggle svg{width:16px;height:16px;transition:transform var(--motion-fast)}
+.shop-menu-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.shop-menu-toggle:hover{background:var(--color-bg-page)}
+.mega-menu[hidden]{display:none}
+.mega-menu{position:absolute;top:100%;left:0;right:0;background:var(--color-bg-surface);border-bottom:1px solid var(--color-border-default);box-shadow:0 14px 24px #382a331a;max-height:calc(100dvh - var(--header-height,126px));overflow:auto;overscroll-behavior:contain;animation:mega-enter var(--motion-medium) var(--motion-ease) both}
+.mega-inner{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.45fr;gap:32px;padding-block:28px;align-items:start}
+.mega-group{display:grid;gap:12px;align-content:start;min-width:0}
+.mega-group h2{font:600 12px/1.5 var(--font-ui);letter-spacing:.06em;color:var(--color-action-default)}
+.mega-group a{font-size:15px;line-height:1.5;min-height:28px;display:flex;align-items:center;width:fit-content}
+.mega-group a:hover{text-decoration:underline;text-underline-offset:4px}
+.mega-feature{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:16px;background:var(--color-bg-page);padding:12px;border-radius:4px;min-width:0}
+.mega-feature img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.mega-feature div{display:grid;gap:8px;min-width:0}
+.mega-feature strong{font:400 23px/1.2 var(--font-display)}
+.mega-feature span:last-child{font-size:12px;color:var(--color-action-default)}
+@keyframes mega-enter{from{opacity:0;translate:0 -8px}to{opacity:1;translate:0 0}}
+@keyframes drawer-enter{from{opacity:.65;translate:32px 0}to{opacity:1;translate:0 0}}
+@keyframes dim-enter{from{opacity:0}to{opacity:1}}
+#panel[open]{animation:drawer-enter var(--motion-medium) var(--motion-ease) both}
+#panel[open]::backdrop{animation:dim-enter var(--motion-fast) ease-out both}
+.menu-list a,.menu-list button{transition:color var(--motion-fast),background var(--motion-fast);padding-inline:6px}
+.menu-list a:hover,.menu-list button:hover{color:var(--color-action-default);background:var(--color-bg-page)}
+.product-card{transition:border-color var(--motion-fast),box-shadow var(--motion-medium)}
+.product-card-media>img{transition:transform var(--motion-slow) var(--motion-ease);transform-origin:center}
+.product-card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.product-card:focus-within{border-color:var(--color-action-default)}
+.product-card-media:focus-visible{outline-offset:2px}
+@media(hover:hover) and (pointer:fine){
+ .product-card:hover{border-color:var(--color-action-default);box-shadow:0 7px 18px #382a3312}
+ .product-card-media:hover>img{transform:scale(1.055)}
+ .button:not(:disabled):active,.arrow:not(:disabled):active{transform:scale(.98)}
+}
+.back-to-top{position:fixed;z-index:9;right:clamp(12px,2vw,28px);bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--color-border-default);border-radius:50%;background:white;color:var(--color-action-default);box-shadow:0 3px 14px #382a3318;transition:background var(--motion-fast),color var(--motion-fast)}
+.back-to-top[hidden]{display:none}
+.back-to-top:hover{background:var(--color-action-default);color:white}
+.back-to-top svg{width:22px;height:22px}
+body:has(main[data-page=product]) .back-to-top,body:has(main[data-page=cart]) .back-to-top,body:has(main[data-page=checkout]) .back-to-top{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.marquee{position:relative;padding-right:56px}
+.marquee-toggle{position:absolute;right:8px;top:50%;translate:0 -50%;z-index:1;display:grid;place-items:center;width:44px;height:44px;background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:50%;color:var(--color-action-default);box-shadow:-9px 0 15px var(--color-bg-accent)}
+.marquee-toggle svg{width:20px;height:20px}
+.marquee[data-paused=true] .marquee-track,.marquee[data-offscreen=true] .marquee-track{animation-play-state:paused}
+/* Persistent pause is explicit; a stationary pointer over the control doesn't prevent resume. */
+.marquee:has(.marquee-toggle:focus-within) .marquee-track{animation-play-state:running}
+.marquee[data-paused=true] .marquee-track,.marquee[data-offscreen=true] .marquee-track{animation-play-state:paused!important}
+.marquee-toggle[hidden]{display:none}
+@media(min-width:1024px) and (max-width:1199px){.desktop-nav{gap:8px}.mega-inner{gap:20px}.mega-feature{grid-template-columns:1fr}.mega-feature img{max-height:135px;aspect-ratio:4/3}}
+@media(max-width:1023px){.mega-menu,.shop-nav-group{display:none}.back-to-top{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.marquee-toggle{display:none}.product-card-media:hover>img{transform:none}.button:not(:disabled):active,.arrow:not(:disabled):active{transform:none}.shop-menu-toggle[aria-expanded=true] svg{transform:rotate(180deg)}}
+.mega-menu{white-space:normal}
+#main:focus:not(:focus-visible){outline:none}
+
+html{scroll-padding-top:calc(var(--header-height,110px) + 12px)}
+
+.back-to-top{transform:translateY(calc(-1 * var(--top-lift,0px)))}
+
+@media(prefers-reduced-motion:reduce){
+ .marquee{padding-right:0}
+ .marquee-track{width:100%}
+ .marquee-set:first-child{min-width:0;width:100%;white-space:normal;flex-wrap:wrap;justify-content:center;gap:12px}
+ .marquee-set[aria-hidden=true]{display:none}
+}
