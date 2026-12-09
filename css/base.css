@@ -37,3 +37,7 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);height:100
 .error-page .button{justify-self:start}
 .error-body{min-height:100vh;display:flex;flex-direction:column}
 .error-body .error-page{flex:1}
+/* Cart drawer: keep quantity controls in one horizontal row. */
+.panel-row .quantity{display:flex;width:100%;gap:4px}
+.panel-row .quantity>span{flex:1;text-align:center;font-variant-numeric:tabular-nums}
+.panel-row .quantity>button{display:grid;place-items:center;flex:0 0 44px;padding:0;line-height:1}
